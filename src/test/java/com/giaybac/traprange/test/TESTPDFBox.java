@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.text.PDFTextStripper;
@@ -41,7 +42,7 @@ public class TESTPDFBox extends PDFTextStripper {
         String homeDirectory = System.getProperty("user.dir");
         String filePath = Paths.get(homeDirectory, "_Docs", "sample-1.pdf").toString();
         File pdfFile = new File(filePath);
-        PDDocument pdDocument = PDDocument.load(pdfFile);
+        PDDocument pdDocument = Loader.loadPDF(pdfFile);
         PDPage page = pdDocument.getPage(0);
 
         this.processPage(page);

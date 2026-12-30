@@ -25,6 +25,8 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.io.RandomAccessReadBuffer;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.apache.pdfbox.text.TextPosition;
@@ -140,7 +142,8 @@ public class PDFTableExtractor {
         Multimap<Integer, Range<Integer>> pageIdNLineRangesMap = LinkedListMultimap.create();
         Multimap<Integer, TextPosition> pageIdNTextsMap = LinkedListMultimap.create();
         try {
-            this.document = this.password!=null?PDDocument.load(inputStream,this.password):PDDocument.load(inputStream);
+            RandomAccessReadBuffer source = new RandomAccessReadBuffer(inputStream);
+            this.document = this.password != null ? Loader.loadPDF(source, this.password) : Loader.loadPDF(source);
             for (int pageId = 0; pageId < document.getNumberOfPages(); pageId++) {
                 boolean b = !(exceptedPages.contains(pageId) || exceptedPages.contains(pageId - document.getNumberOfPages())) && (extractedPages.isEmpty() || extractedPages.contains(pageId));
                 if (b) {
